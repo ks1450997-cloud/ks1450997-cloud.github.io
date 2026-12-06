@@ -1,60 +1,198 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VyrClips AI</title>
+<title>VyrClips — Creator Dashboard</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090b12;color:white;font-family:Arial,sans-serif}
-header{padding:24px;text-align:center;border-bottom:1px solid #292d3b}
-.logo{font-size:34px;font-weight:900;color:#a78bfa}
-main{max-width:850px;margin:auto;padding:45px 22px;text-align:center}
-h1{font-size:42px}
-p{color:#b8bdcc;line-height:1.7}
-.hero{padding:45px 15px}
-.card{background:#151927;border:1px solid #30364a;border-radius:18px;padding:25px;margin:18px 0;text-align:left}
-.feature{margin:15px 0;color:#ddd}
-button{background:#8b5cf6;color:white;border:0;padding:14px 22px;border-radius:10px;font-weight:bold}
-a{color:#a78bfa}
-footer{padding:30px;text-align:center;color:#9298aa}
+:root {
+  --bg: #090b12;
+  --panel: #151927;
+  --line: #30364a;
+  --purple: #a78bfa;
+  --muted: #b8bdcc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #241747, transparent 45%), var(--bg);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 27px; font-weight: 900; }
+.logo span { color: var(--purple); }
+.status {
+  color: #c4b5fd;
+  background: #241b3d;
+  border: 1px solid #49366e;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+main { max-width: 1050px; margin: 40px auto; padding: 0 20px; }
+h1 { font-size: 42px; margin-bottom: 8px; }
+p { color: var(--muted); line-height: 1.6; }
+.grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 18px;
+  margin-top: 28px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 24px;
+}
+.wide { grid-column: 1 / -1; }
+h2 { margin-top: 0; }
+input {
+  width: 100%;
+  padding: 14px;
+  background: #090e19;
+  border: 1px solid #424b61;
+  border-radius: 9px;
+  color: white;
+  margin: 12px 0;
+}
+button {
+  background: #8b5cf6;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #7043df; }
+.secondary { background: #283044; }
+.feature {
+  padding: 12px 0;
+  border-bottom: 1px solid #30364a;
+}
+.note { font-size: 13px; color: #929bb0; }
+#message {
+  padding: 12px;
+  margin-top: 12px;
+  background: #0b1220;
+  border-radius: 9px;
+  color: #cbd5e1;
+}
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #858da1;
+}
+@media(max-width:700px) {
+  .grid { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
+  h1 { font-size: 34px; }
+}
 </style>
 </head>
 <body>
-<header><div class="logo">VyrClips AI</div></header>
+
+<header>
+  <div class="logo">Vyr<span>Clips</span></div>
+  <div class="status">DASHBOARD PREVIEW</div>
+</header>
+
 <main>
-<section class="hero">
-<h1>Turn Streams Into Viral Clips.</h1>
-<p>VyrClips helps creators find entertaining moments, create short videos, add captions and prepare content for social media.</p>
-</section>
-<div class="card">
-<h2>What VyrClips Does</h2>
-<div class="feature">✂️ Automatic highlight clipping</div>
-<div class="feature">🎮 Gaming and streamer highlights</div>
-<div class="feature">💬 Automatic captions</div>
-<div class="feature">📱 Vertical video formatting</div>
-<div class="feature">🎥 Facecam positioning</div>
-<div class="feature">🚀 YouTube and TikTok publishing integrations</div>
-</div>
-<div class="card">
-<h2>How It Works</h2>
-<p>1. Add a video you have permission to use.</p>
-<p>2. Find interesting moments.</p>
-<p>3. Generate short clips with captions.</p>
-<p>4. Review and publish your clips.</p>
-</div>
-<div class="card">
-<h2>Privacy Policy</h2>
-<p>VyrClips processes video content and account authorization information only to provide its clipping and publishing features. We do not ask users to share their social media passwords. Users can revoke connected account permissions through the relevant platform.</p>
-<p>Contact: Replace this with your support email address.</p>
-</div>
-<div class="card">
-<h2>Terms of Service</h2>
-<p>Users are responsible for ensuring they have permission to download, edit, and publish all submitted video content. Users must comply with YouTube and TikTok policies and applicable copyright laws.</p>
-<p>VyrClips is provided as a content creation tool. Publishing features are subject to platform approval and availability.</p>
-</div>
+  <p style="color:#a78bfa;font-weight:bold;">CREATOR WORKSPACE</p>
+  <h1>Turn streams into standout clips.</h1>
+  <p>Your workspace for finding highlights and preparing short videos.</p>
+
+  <div class="grid">
+
+    <section class="card wide">
+      <h2>🎬 Start with a YouTube video</h2>
+      <p>Paste a public YouTube video link that you own or have permission to use.</p>
+      <input id="videoUrl" type="url" placeholder="Paste YouTube URL here">
+      <button onclick="checkVideo()">Check video link</button>
+      <div id="message">Clip processing is not connected yet.</div>
+      <p class="note">Automatic highlight detection and video rendering are still being built.</p>
+    </section>
+
+    <section class="card">
+      <h2>🔗 Connect accounts</h2>
+      <div class="feature">
+        <strong>🎵 TikTok</strong>
+        <p>Connect your TikTok account.</p>
+        <button onclick="connectTikTok()">Connect TikTok</button>
+      </div>
+      <div class="feature">
+        <strong>▶ YouTube</strong>
+        <p>YouTube connection is not configured yet.</p>
+        <button class="secondary" disabled>Coming soon</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>⚙️ Clip settings</h2>
+      <div class="feature">⏱ Target length: About 60 seconds</div>
+      <div class="feature">📱 Format: Vertical 9:16</div>
+      <div class="feature">💬 Automatic captions: Planned</div>
+      <div class="feature">🎮 Gaming highlights: Planned</div>
+      <p class="note">These are planned settings, not active processing controls yet.</p>
+    </section>
+
+    <section class="card wide">
+      <h2>🚀 Coming next</h2>
+      <div class="feature">✂️ Automatic highlight detection</div>
+      <div class="feature">🎥 Facecam positioning and captions</div>
+      <div class="feature">📥 Downloadable clips</div>
+      <div class="feature">📤 TikTok and YouTube publishing</div>
+    </section>
+
+  </div>
 </main>
-<footer>© 2026 VyrClips AI · All rights reserved.</footer>
+
+<footer>
+  © 2026 VyrClips · Only use content you have permission to publish.
+  <br><br>
+  <a href="privacy.html" style="color:#a78bfa">Privacy Policy</a> |
+  <a href="terms.html" style="color:#a78bfa">Terms of Service</a>
+</footer>
+
+<script>
+const API = "https://vyrclips-api.ks1450997.workers.dev";
+
+function checkVideo() {
+  const value = document.getElementById("videoUrl").value.trim();
+  const message = document.getElementById("message");
+
+  try {
+    const url = new URL(value);
+    const allowed = [
+      "youtube.com",
+      "www.youtube.com",
+      "m.youtube.com",
+      "youtu.be"
+    ];
+
+    if (!allowed.includes(url.hostname)) {
+      throw new Error();
+    }
+
+    message.textContent =
+      "Your YouTube link format looks valid. Clip generation is not available yet.";
+  } catch {
+    message.textContent =
+      "Please enter a valid YouTube video URL.";
+  }
+}
+
+function connectTikTok() {
+  window.location.href = API + "/auth/tiktok";
+}
+</script>
+
 </body>
 </html>
